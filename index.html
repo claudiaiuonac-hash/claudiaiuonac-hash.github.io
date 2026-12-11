@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudia Gabriela Iuonac — Quality Assurance Automation Engineer</title>
+  <link type="text/css" rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --slate: #693261;
+      --slate-deep: #243942;
+      --paper: #f3efe6;
+      --card: #fffdf8;
+      --ink: #1c282d;
+      --muted: #5d6e76;
+      --line: #e3d9cc;
+      --brass: #a67c52;
+    }
+
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2.2rem 8vw 1.8rem;
+      background: var(--slate);
+      color: #f6f3ec;
+    }
+
+    .portrait {
+      width: 112px;
+      height: 112px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--slate-deep);
+      border: 2px solid #c6a27a;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .identity h1 {
+      margin: 0;
+      font-family: Palatino, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .identity p {
+      margin: 0.45rem 0 0;
+      font-size: 1.15rem;
+      color: #d7e3e7;
+    }
+
+    .identity .where {
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+      color: #b7c8ce;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0 8vw;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .tabs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 1rem;
+      padding: 1rem 1.15rem;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .tabs button:hover {
+      background: #ffffff;
+      color: color-mix(in srgb, var(--muted) 55%, white);
+    }
+
+    .tabs button[aria-selected="true"] {
+      color: var(--slate);
+      border-bottom-color: var(--brass);
+      font-weight: 600;
+    }
+
+    .tabs button[aria-selected="true"]:hover {
+      background: #ffffff;
+      color: color-mix(in srgb, var(--slate) 62%, white);
+    }
+
+    .tabs button:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: -2px;
+    }
+
+    main {
+      width: min(920px, calc(100% - 10vw));
+      margin: 0 auto;
+      padding: 2.2rem 0 3rem;
+      flex: 1;
+    }
+
+    .site-footer {
+      background: var(--slate);
+      color: #f6f3ec;
+      padding: 1.4rem 8vw 1.6rem;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c6a27a;
+      font-weight: 600;
+    }
+
+    .site-footer p { margin: 0.15rem 0; }
+
+    .site-footer a { color: #f6f3ec; }
+
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-family: Palatino, "Iowan Old Style", serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .lead { font-size: 1.08rem; margin-top: 0; }
+
+    #about ul {
+      margin: 0.2rem 0 1.2rem;
+      padding-left: 1.2rem;
+    }
+
+    #about li + h3 { margin-top: 0.4rem; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.6rem;
+    }
+
+    .facts article,
+    .skill,
+    .job {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+
+    .facts h3,
+    #about h3,
+    .skill h3,
+    .job h3 {
+      margin: 0 0 0.25rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .facts p,
+    .skill p,
+    .job p { margin: 0.2rem 0; }
+
+    a { color: var(--slate); }
+
+    .skill-grid,
+    .jobs {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tools li {
+      background: var(--slate);
+      color: #f6f3ec;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .job .dates { color: var(--muted); font-size: 0.92rem; }
+
+    .job .title {
+      margin: 0.15rem 0;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 650;
+    }
+
+    @media (max-width: 720px) {
+      .site-header { align-items: flex-start; padding: 1.5rem 1.1rem; }
+      .tabs { padding: 0 0.4rem; overflow-x: auto; }
+      .facts, .skill-grid { grid-template-columns: 1fr; }
+      main { width: min(920px, calc(100% - 2.2rem)); }
+      .site-footer { padding: 1.3rem 1.1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="portrait">
+      <img src="photo.jpg" alt="Claudia Gabriela Iuonac" onerror="this.remove()">
+    </div>
+    <div class="identity">
+      <h1>Claudia Gabriela Iuonac</h1>
+      <p>Quality Assurance Automation Engineer</p>
+      <p class="where">Cluj-Napoca, Cluj, Romania</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Profile sections">
+    <button role="tab" id="tab-about" aria-controls="about" aria-selected="true" tabindex="0">About me</button>
+    <button role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1">Education</button>
+    <button role="tab" id="tab-skills" aria-controls="skills" aria-selected="false" tabindex="-1">Skills</button>
+    <button role="tab" id="tab-experience" aria-controls="experience" aria-selected="false" tabindex="-1">Experience</button>
+  </nav>
+
+  <main>
+    <section id="about" role="tabpanel" aria-labelledby="tab-about">
+      <h2>About me</h2>
+      <p class="lead">Senior QA Engineer and SDET with 13+ years of experience delivering high-quality software across aviation, life sciences and pharmaceuticals, telecommunications, online advertising, railroad systems, language services, and language technology.</p>
+      <p>The work covers manual and automated testing for the full development lifecycle, with the weight on quality strategy, risk-based testing, and end-to-end product validation: requirements analysis and test planning through execution, defect management, release validation, and production verification.</p>
+      <p>Automation frameworks built with Selenium WebDriver, Ranorex, and C# run from Azure DevOps CI/CD pipelines. ISTQB Foundation Level certified (2022), with delivery in Waterfall, V-Model, Iterative, Agile Scrum, and Kanban.</p>
+      <h3>Working Style</h3>
+      <ul>
+        <li>Detail-oriented</li>
+        <li>Analytical</li>
+        <li>Quick to pick up a new domain or toolchain</li>
+        <li>Used to cross-functional Agile teams</li>
+      </ul>
+      <h3>Certifications</h3>
+      <ul>
+        <li>ISTQB Foundation Level, 2022</li>
+      </ul>
+    </section>
+
+    <section id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+      <h2>Skills</h2>
+      <p class="lead">The CV names three top skills. The tools and methods below are the ones written into the summary and the roles.</p>
+      <div class="skill-grid">
+        <article class="skill">
+          <h3>Top skill</h3>
+          <p class="title">Test Automation</p>
+          <p>Frameworks built and kept up with Selenium WebDriver, Ranorex, and C#, then run from Azure DevOps pipelines.</p>
+        </article>
+        <article class="skill">
+          <h3>Top skill</h3>
+          <p class="title">Manual Testing</p>
+          <p>Planning, design, execution, reporting, and feature demos, from early junior roles through senior ownership of a release.</p>
+        </article>
+        <article class="skill">
+          <h3>Top skill</h3>
+          <p class="title">API Testing</p>
+          <p>Called out as a core skill next to UI automation, used as part of end-to-end product validation.</p>
+        </article>
+      </div>
+      <ul class="tools">
+        <li>Selenium WebDriver</li>
+        <li>Ranorex</li>
+        <li>C#</li>
+        <li>Azure DevOps CI/CD</li>
+        <li>ISTQB Foundation</li>
+        <li>Agile Scrum</li>
+        <li>Kanban</li>
+        <li>Waterfall</li>
+        <li>V-Model</li>
+      </ul>
+    </section>
+
+    <section id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+      <h2>Experience</h2>
+      <div class="jobs">
+        <article class="job">
+          <h3>RWS</h3>
+          <p class="title">Quality Assurance Automation Engineer</p>
+          <p class="dates">April 2022 – Present · 4 years 9 months · Cluj, Romania</p>
+          <p>Senior QA and SDET work: manual and automated testing, automation frameworks in Selenium WebDriver, Ranorex, and C#, and those suites integrated into Azure DevOps CI/CD. The role covers requirements through release validation and production verification.</p>
+        </article>
+        <article class="job">
+          <h3>Nagarro</h3>
+          <p class="title">Senior Software Test Engineer</p>
+          <p class="dates">February 2020 – May 2022 · 2 years 4 months · Cluj-Napoca, Romania</p>
+          <p>Requirements analysis, test case creation and execution, and onboarding new colleagues. Testing covered both the front end and the back end of an application for a railroad company.</p>
+        </article>
+        <article class="job">
+          <h3>iQuest Group</h3>
+          <p class="title">Software Test Engineer</p>
+          <p class="dates">April 2018 – August 2018 · 5 months · Cluj-Napoca, Romania</p>
+          <p>Maintenance project for a pharmaceutical company.</p>
+        </article>
+        <article class="job">
+          <h3>iQuest Group · 3 years 7 months</h3>
+          <p class="title">Software Test Engineer</p>
+          <p class="dates">July 2015 – August 2016 · 1 year 2 months · Cluj-Napoca, Romania</p>
+          <p>Test case creation, execution, and demos of new features for an online advertising company.</p>
+          <p class="title">Test Engineer</p>
+          <p class="dates">May 2015 – July 2015 · 3 months</p>
+          <p>Test case execution and reporting for a governmental institution project.</p>
+          <p class="title">Junior Test Engineer</p>
+          <p class="dates">March 2015 – May 2015 · 3 months</p>
+          <p>Requirements analysis and test planning for a retail company, on a desktop application used for managing stores.</p>
+          <p class="title">Junior Test Engineer</p>
+          <p class="dates">April 2014 – March 2015 · 1 year · Cluj-Napoca, Romania</p>
+          <p>Test planning, design, test case creation and execution, and test reporting for a life-science and pharmaceutical desktop application.</p>
+          <p class="title">Junior Test Engineer</p>
+          <p class="dates">January 2014 – April 2014 · 4 months · Cluj-Napoca, Romania</p>
+          <p>Desktop application for a telecom client.</p>
+          <p class="title">Junior Test Engineer</p>
+          <p class="dates">February 2013 – 2014 · 1 year · Cluj-Napoca, Romania</p>
+          <p>Manual testing for an airline, across three projects, on web and mobile applications.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" role="tabpanel" aria-labelledby="tab-education" hidden>
+      <h2>Education</h2>
+      <article class="job">
+        <h3>Universitatea „Babeș-Bolyai” din Cluj-Napoca</h3>
+        <p class="title">Bachelor’s degree, Public Relations, Advertising, and Applied Communication</p>
+        <p class="dates">October 2008 – July 2011</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <h2>Contact</h2>
+    <p><a href="mailto:claudia.iuonac@gmail.com">claudia.iuonac@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/claudia-gabriela-iuonac-a62378233">linkedin.com/in/claudia-gabriela-iuonac-a62378233</a></p>
+    <p>Cluj-Napoca, Cluj, Romania</p>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function select(tab) {
+      tabs.forEach((item) => {
+        const on = item === tab;
+        item.setAttribute("aria-selected", on ? "true" : "false");
+        item.tabIndex = on ? 0 : -1;
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = event.key === "ArrowRight"
+          ? tabs[(index + 1) % tabs.length]
+          : tabs[(index - 1 + tabs.length) % tabs.length];
+        next.focus();
+        select(next);
+      });
+    });
+  </script>
+</body>
+</html>
